@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GharDekho Preview</title>
+<style>
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; }
+header { background:#ff7f50; color:white; padding:20px; text-align:center; position:relative; }
+header h1 { margin:0; }
+nav { display:flex; justify-content:center; gap:15px; margin-top:10px; }
+nav button { padding:10px 20px; border:none; background:white; color:#ff7f50; cursor:pointer; font-weight:bold; border-radius:5px; }
+.lang-toggle { position:absolute; top:20px; right:20px; background:white; color:#ff7f50; padding:5px 10px; border-radius:5px; cursor:pointer; font-weight:bold; }
+.container { padding:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.card { background:white; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); overflow:hidden; cursor:pointer; }
+.card img { width:100%; height:150px; object-fit:cover; }
+.card-content { padding:15px; }
+.card-content h3 { margin:0 0 10px 0; }
+.card-content p { margin:0 0 5px 0; font-size:14px; color:#555; }
+footer { background:#333; color:white; text-align:center; padding:15px; margin-top:20px; }
+.popup { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; }
+.popup-content { background:white; padding:20px; border-radius:10px; width:90%; max-width:400px; position:relative; }
+.close { position:absolute; top:10px; right:10px; cursor:pointer; font-weight:bold; font-size:18px; }
+.popup-content h2 { margin-top:0; }
+.popup-content input { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+.popup-content button { background:#ff7f50; color:white; border:none; padding:10px 20px; border-radius:5px; cursor:pointer; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<header>
+<h1 id="site-title">GharDekho</h1>
+<nav>
+<button onclick="showPopup('login')">Login</button>
+<button onclick="showPopup('register')">Register</button>
+</nav>
+<div class="lang-toggle" onclick="toggleLanguage()">বাংলা</div>
+</header>
+
+<main class="container">
+<div class="card" onclick="showProperty('Room in Berhampore', 'Location: Purbagram\\nContact: Hidden')">
+<img src="https://via.placeholder.com/300x150.png?text=Room+1" alt="Room 1">
+<div class="card-content">
+<h3>Room in Berhampore</h3>
+<p>Location: Purbagram</p>
+<p>Contact: Hidden</p>
+</div>
+</div>
+
+<div class="card" onclick="showProperty('Single Bedroom', 'Location: Salar\\nContact: Hidden')">
+<img src="https://via.placeholder.com/300x150.png?text=Room+2" alt="Room 2">
+<div class="card-content">
+<h3>Single Bedroom</h3>
+<p>Location: Salar</p>
+<p>Contact: Hidden</p>
+</div>
+</div>
+
+<div class="card" onclick="showProperty('Family Flat', 'Location: Murshidabad\\nContact: Hidden')">
+<img src="https://via.placeholder.com/300x150.png?text=Room+3" alt="Room 3">
+<div class="card-content">
+<h3>Family Flat</h3>
+<p>Location: Murshidabad</p>
+<p>Contact: Hidden</p>
+</div>
+</div>
+</main>
+
+<footer>
+&copy; 2025 GharDekho. All rights reserved.
+</footer>
+
+<div class="popup" id="login-popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup('login')">&times;</span>
+<h2>Login</h2>
+<input type="text" placeholder="Username">
+<input type="password" placeholder="Password">
+<button>Login</button>
+</div>
+</div>
+
+<div class="popup" id="register-popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup('register')">&times;</span>
+<h2>Register</h2>
+<input type="text" placeholder="Full Name">
+<input type="email" placeholder="Email">
+<input type="password" placeholder="Password">
+<button>Register</button>
+</div>
+</div>
+
+<div class="popup" id="property-popup">
+<div class="popup-content">
+<span class="close" onclick="closePopup('property')">&times;</span>
+<h2 id="property-title"></h2>
+<pre id="property-details"></pre>
+</div>
+</div>
+
+<script>
+function showPopup(type) { document.getElementById(type+'-popup').style.display='flex'; }
+function closePopup(type) { document.getElementById(type+'-popup').style.display='none'; }
+function showProperty(title, details) { document.getElementById('property-title').innerText=title; document.getElementById('property-details').innerText=details; document.getElementById('property-popup').style.display='flex'; }
+
+let lang='en';
+function toggleLanguage() {
+if(lang==='en'){
+document.getElementById('site-title').innerText='ঘরদেখো';
+document.querySelectorAll('.card-content h3')[0].innerText='বেরহামপুরে ঘর';
+document.querySelectorAll('.card-content h3')[1].innerText='একক শয়নকক্ষ';
+document.querySelectorAll('.card-content h3')[2].innerText='পরিবারের ফ্ল্যাট';
+document.querySelector('.lang-toggle').innerText='English';
+lang='bn';
+}else{
+document.getElementById('site-title').innerText='GharDekho';
+document.querySelectorAll('.card-content h3')[0].innerText='Room in Berhampore';
+document.querySelectorAll('.card-content h3')[1].innerText='Single Bedroom';
+document.querySelectorAll('.card-content h3')[2].innerText='Family Flat';
+document.querySelector('.lang-toggle').innerText='বাংলা';
+lang='en';
+}
+}
+</script>
+
+</body>
+</html>
